@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14392f">
+    <title>招聘流程 · 招聘工作台</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>招聘工作台</a>
+        <span class="environment" id="environment" hidden></span>
+      </div>
+    </header>
+    <main class="workspace">
+      <header class="intro">
+        <div>
+          <p class="role" id="role">招聘流程</p>
+          <h1>招聘流程</h1>
+          <p class="intro-note">简历初筛、业务确认、面试和评审。</p>
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="button secondary" id="open-settings">设置招聘岗位</button>
+          <button type="button" class="button primary" id="add-case" hidden>＋ 新增候选人</button>
+        </div>
+      </header>
+      <div class="metrics" id="metrics" aria-label="招聘流程统计"></div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div class="layout">
+        <section class="queue panel" aria-labelledby="queue-title">
+          <div class="section-title"><h2 id="queue-title">候选人</h2><span id="count" class="muted"></span></div>
+          <div class="filters" id="filters" aria-label="筛选候选人"></div>
+          <div id="queue"><p class="empty">正在读取流程记录…</p></div>
+        </section>
+        <section class="panel detail" id="detail" aria-label="候选人详情"></section>
+      </div>
+      <footer id="mode"></footer>
+    </main>
+    <dialog id="create-dialog">
+      <form id="create-form">
+        <h2>登记候选人</h2>
+        <p class="muted">登记后进入简历初筛。也可以稍后补充简历原件。</p>
+        <label for="candidate-name">候选人姓名</label>
+        <input type="text" id="candidate-name" name="name" maxlength="40" required autofocus autocomplete="off">
+        <div id="new-profile"></div>
+        <p class="dialog-error" id="create-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="button secondary" id="cancel-create">取消</button>
+          <button type="submit" class="button primary">登记并进入初筛</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="settings-dialog">
+      <form id="settings-form">
+        <h2>招聘岗位设置</h2>
+        <p class="muted">这套设置将用于新登记的候选人。</p>
+        <label class="field"><span>岗位名称</span><input name="role" required maxlength="100"></label>
+        <label class="field"><span>业务部门</span><input name="team" required maxlength="100"></label>
+        <label class="field"><span>面试官</span><input name="interviewers" required maxlength="400" placeholder="用逗号或顿号分开"></label>
+        <label class="field"><span>初筛观察项</span><textarea name="criteria" required maxlength="3000" placeholder="每行一项。可填写 项目 | 关键词1,关键词2"></textarea></label>
+        <p class="dialog-error" id="settings-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="button secondary" id="cancel-settings">取消</button>
+          <button type="submit" class="button primary">保存岗位设置</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

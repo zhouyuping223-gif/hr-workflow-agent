@@ -1,0 +1,3 @@
+recursive-include hr_workflow/static *.html *.css *.js
+prune demo
+prune tests

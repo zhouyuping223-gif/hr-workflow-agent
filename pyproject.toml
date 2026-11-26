@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hr-workflow-agent"
+version = "0.1.0"
+description = "Local hiring workflow and candidate records"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+hr-workflow = "hr_workflow.app:main"
+
+[tool.setuptools.packages.find]
+include = ["hr_workflow*"]
+
+[tool.setuptools.package-data]
+hr_workflow = ["static/*.html", "static/*.css", "static/*.js"]
